@@ -1,55 +1,56 @@
 # **MicroMator**
-###### A python solution to complex Microscopy protocols using Micromanager.
 
-Using the full potential of a microscope platform can be a daunting task today.
-Even after fully mastering control software such as Micromanager or LasX, there are still many obstacles to overcome such as:
-- No easy incorporated live image analysis during acquisition.
-- No easy way to introduce feedback loops or live microscope changes during acquisition.
-- Different labs have different software and needs which can limit sharing.
+##### **An open and flexible software for reactive microscopy**
 
-The aim of MicroMator is to help tackle those issues.
+#### MicroMator's main aim:
+Software for microscopy automation are essential to support reproducible high-throughput microscopy experiments. Samples can now be routinely imaged using complex spatial and temporal patterns. Yet, in the overwhelming majority of the cases, executions of experiments are still cast in stone at the beginning, with little to no possibility for human or computer-driven interventions. 
+**Software empowering microscopy with real-time adaptation capabilities is needed to exploit the full potential of automated microscopes**. The aim of MicroMator is to help filling this gap.
+
 
 #### MicroMator's key features:
-- *Event* system that allows user to design and create interactive feedback loops such as:
-  - if more than 100 cells in screen open a microfluidic pump
-  - if out of focus warn user
-  - shine specific dynamically calculated light patterns using a DMD like device
-  - and many more
-- modular design using clear and flexible API
-- set of default implemented live image analysis modules and an easy way of adding support for mores
-  - [CellStar](https://www.cellstar-algorithm.org/) (brightfield yeast segmentation and tracking)
-  - a simple average pixel calculation using numpy.
-- microscope module that uses [Micromanager](https://micro-manager.org/)'s generic & open source framework and its Python library, [MMCorePy](https://micro-manager.org/wiki/Using_the_Micro-Manager_python_library).
-- comprehensive data & metadata organization
-- extensive logging system
+- MicroMator uses **events** to add reactiveness to a main acquisition loop. Examples of possible events are
+  - if there is more than 100 cells in the field of view, then open a microfluidic valve,
+  - if mean cell fluorescence exceeds 1000 au, then shine light on cells at the border of microcolonies using a micromirror device,
+  - if the focus is lost, then warn the user with a message on Discord,
+- MicroMator is written in **Python** and uses [Micromanager](https://micro-manager.org/), a reference cross-platform software for controling microscopes, and its Python library [MMCorePy](https://micro-manager.org/wiki/Using_the_Micro-Manager_python_library),
+- MicroMator has a **modular design** and can be easily extended,
+- MicroMator's current capabilities are the support for **real-time image analysis** for brightfield yeast segmentation and tracking using [SegMator](/../SegMator/), support for the CellAsic Onix **microfluidics platform** via a web application framework, support for the Andor Mosaic **DMD** via the MicroManager interface, and support for **Discord communication**. MicroMator can also use the Matlab tool [CellStar](https://www.cellstar-algorithm.org/).
+- MicroMator also has a **comprehensive data & metadata organization** and an **extensive logging** system.
 ___
 
 ## How does MicroMator work?
-The core of the software consists of a few different modules:
-- The **Microscope module**, that is in charge of acquiring the raw images, according to the acquisition protocol, the different channels and positions the user has pre-set at the start of the experiment.
-- The **ImageAnalysis module**, that calls the software that extracts from the raw images the relevant information (average pixel values, segments and tracking of single cells, and much more). The analyzed data is then stored in a simple structure easily readable by the user and other modules.
-- The **Event module**. Each *Event* is composed of a *Trigger* class that will decide when the *Effect* of the *Event* is triggered. An *Event* can act upon the protocol, the positions, the channels, the microscope or even the microfluidic device.
 
-*Diagram of the Event System*
+The proper functionning of MicroMator necessitates that MicroManager is properly configured. This has to be done only once.
 
-![Event system](/docs/Event_sytem.png "Diagram of the Event System")
+For each experiment, 
+1) the user launches the MicroManager GUI to define and save reference imaging positions and the main acquisition loop,
+2) the user launches the MicroMator GUI to specify experiment-specific data, such as the path to the experiment folder or to the modules that are used. This includes the path to the event creator file defining the reactiveness. Alternatively a json file can be used to avoid manual interactions,
+3) The Microscope Controller Module of MicroMator then effectively starts the experiment. 
 
-*simple scheme of the MicroMator flow*
+![pipeline](/docs/MM_diagram_git2.png "The main workflow for MicroMator-driven experiments.")
 
-![MicroMator Flow](/docs/MicroMator_Flow.png "MicroMator flow")
+**Events** are defined by combining a **Trigger** and an **Effect**. Events are by default instantiated after image acquisition. The Trigger function is then executed to test whether the Effect should be applied. Effects can have very generic software or hardware actions. Generally useful triggers and effects are provided with MicroMator (Events module), and more can be found in ExampleExperiments. 
+
+The software consists of a few different modules:
+- The **Microscope module**, that is in charge of acquiring the raw images, according to the acquisition protocol, the different channels and positions the user has pre-set at the start of the experiment, and the past sequence of events.
+- The **ImageAnalysis module**, that can use different tools to analyse raw images. 
+- The **Event module**, that instantiate the relevant events, test their trigger function and potentially implements their effects.
+- The **File Management module**, that create a folder structure for each experiment and stores all the relevant information,
+- The **Data Management modules**, that manages images, data analysis results and experiment metadata.
 
 ___
 
 ## How to install MicroMator?
-##### Requirements:
-- Windows (only tested with **Windows 10**)
-- Python (**3.6 only** as micromanager's newer releases aren't fully python 3.7 compatible yet!)
-  [How to switch python versions using anaconda](/docs/python3x_to36.md)
-- Specific Micromanager 2.0 beta version. Link [.exe](https://valelab4.ucsf.edu/~MM/nightlyBuilds/2.0.0-beta/Windows/MMSetup_64bit_2.0.0-beta3_20171106.exe)
-- Specific compilation of the micromanager python wrapper. Link to the [github](https://github.com/zfphil/micro-manager-python3)
-- if using CellStar yeast & tracking software. Link to [CellStar webpage](https://www.cellstar-algorithm.org/)
 
-##### Installing with pip:
+#### Requirements:
+- Windows (only tested with **Windows 10**)
+- Python **3.6** 
+  [How to switch python versions using anaconda](/docs/python3x_to36.md)
+- Specific Micromanager 2.0 beta version. Link to the [.exe](https://valelab4.ucsf.edu/~MM/nightlyBuilds/2.0.0-beta/Windows/MMSetup_64bit_2.0.0-beta3_20171106.exe)
+- Specific compilation of the micromanager python wrapper. Link to the [github](https://github.com/zfphil/micro-manager-python3)
+
+
+#### Installing with pip:
 ```
 pip install -i https://test.pypi.org/simple/ MicroMator
 ```
@@ -64,17 +65,35 @@ D:\Some\Other\Path
 The user is expected to edit the *default_options.json*
 file and input the correct paths and device names to the various modules (this should only be done once).
 
-A good understanding of Micromanager will help greatly. Link to [Micromanager user guide](https://micro-manager.org/wiki/Micro-Manager_User%27s_Guide)
-
-[demo_example.zip](/demo_example.zip) contains :
- - sample bright-field images from 2 positions and 7 frames
- - the micromanager version needed
- - the MMCorePy version needed
- - the configuration file for a simulation run
+A good understanding of Micromanager will help greatly. The Micromanager user guide is [here](https://micro-manager.org/wiki/Micro-Manager_User%27s_Guide)
 
 ___
 
 ## How to use MicroMator?
+
+We assume that MicroManager is installed and properly configured for the microscopy setup of the user.
+
+Then for each experiment, the user should use the GUI of MicroManager to define (i) a main image acquisition loop and (ii) relevant imaging positions. Note that both the acquisition loop and the imaging positions might be modified during the experiment by event effects. However, we found it convenient to define an initial backbone for the experiments in this way. 
+This information should then saved in MicroManager as .acq and .pos files.  
+- **.acq** file is a json file that is generated automatically when saving the acquisition parameters of the experiment from Micromanager’s multidimensional acquisition window.
+Please note that this file could be taken from a previous experiment if the main loop is unchanged.
+- **.pos** file is also a json file that is generated when saving the saved positions from Micromanager’s position window.
+
+We describe [here](/docs/python3x_to36.md) how this can be done in MicroManager.
+
+Then **MicroManager should be closed**. Closing MicroManager is necessary because the python API cannot load the MicroManager configuration if it's already loaded by the MicroManager GUI.
+
+Then the MicroMator configuration GUI is started by calling ```micromator``` without any option. This will open a window that will allow the user to select the different modules and options needed for his experiment.
+
+![multidwindow](/docs/MM_GUI_git.png "MicroMator configuration GUI")
+
+The various modules are described below in the software description section.
+
+Once the customization GUI is closed and the options saved, MicroMator will generate a set of folders that will act as storage for all the data relevant to the current experiment. The .acq and .pos files should be placed in Protocols[path?] and the experiment starts.
+Readying up will initiate the loading of the configuration file by the Microscope Controller Module.
+When the user is ready, pressing the start button will launch the experiment.
+
+MicroMator can also be started without the configuration GUI. Micromator is then launched with the ``-gui`` option to disable the GUI and with the ``-path`` option to provide a MicroMator configuration file.
 
 ```
 Usage:
@@ -88,36 +107,11 @@ Options:
    -gui         if enabled, disables all GUI.
    -path        if enabled, reads subsequent path to .json file
 ```
-Calling ```micromator``` without any option will launch a window that will allow the user to select the different modules and options need for his experiment in a more user friendly way.
-
-Please note that the ``-gui`` option will disable all GUI and should be used in conjunction with the ``-path`` option in order to have the user customize his MicroMator experiment.
-
-![multidwindow](/docs/Micromator_envGUI.png "MicroMator experiment options window")
-
-Once the customization GUI is closed and the options saved, MicroMator will generate a set of folders that will act as storage for all the data relevant to the current experiment. The user is then prompted to generate the initial parameters for the experiment, aka the positions the user deems interesting, and all the acquisition loop information. These parameters are then written in the **.pos** and **.acq** files respectively :
-- **.acq** file is a json file that is generated automatically when saving the Parameters for the acquisition of the experiment from the multidimensional acquisition window.
-Please note that this file could be taken from a previous experiment
-
-*Micromanager window to generate & save the .acq file*
-
-![multidwindow](/docs/multidwindow.png "Micromanager window to generate & save the .acq file")
-
-- **.pos** file is also a json file that is generated by saving the saved positions from Micromanager’s position window.
-
-*Micromanager window to generate & save the .pos file*
-
-![Stage Pos](/docs/Stage_Pos_list.png "Micromanager Window to generate & save the .pos file")
-
-**Once done make sure to close Micromanager!**
-
-Closing Micromanager is necessary because the python API cannot load the micromanager configuration if it's already loaded in the GUI
-
-Readying up will initiate the loading of the configuration file by the Microscope Controller Module.
-When the user is ready, pressing the start button will launch the experiment.
 
 ___
 
-### Advanced Guide
+## Software description
+
 Since MicroMator was built in a modular way, the user can choose to write his/her own modules.
 
 #### Microscopy module
