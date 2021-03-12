@@ -14,7 +14,7 @@ Software for microscopy automation are essential to support reproducible high-th
   - if the focus is lost, then warn the user with a message on Discord,
 - MicroMator is written in **Python** and uses [Micromanager](https://micro-manager.org/), a reference cross-platform software for controling microscopes, and its Python library [MMCorePy](https://micro-manager.org/wiki/Using_the_Micro-Manager_python_library),
 - MicroMator has a **modular design** and can be easily extended,
-- MicroMator's current capabilities are the support for **real-time image analysis** for brightfield yeast segmentation and tracking using [SegMator](/../SegMator/), support for the CellAsic Onix **microfluidics platform** via a web application framework, support for the Andor Mosaic **DMD** via the MicroManager interface, and support for **Discord communication**. MicroMator can also use the Matlab tool [CellStar](https://www.cellstar-algorithm.org/).
+- MicroMator's current capabilities are the support for **real-time image analysis** for brightfield yeast segmentation and tracking using [SegMator](../segmator/), support for the CellAsic Onix **microfluidics platform** via a web application framework, support for the Andor Mosaic **DMD** via the MicroManager interface, and support for **Discord communication**. MicroMator can also use the Matlab tool [CellStar](https://www.cellstar-algorithm.org/).
 - MicroMator also has a **comprehensive data & metadata organization** and an **extensive logging** system.
 ___
 
@@ -27,7 +27,7 @@ For each experiment,
 2) the user launches the MicroMator GUI to specify experiment-specific data, such as the path to the experiment folder or to the modules that are used. This includes the path to the event creator file defining the reactiveness. Alternatively a json file can be used to avoid manual interactions,
 3) The Microscope Controller Module of MicroMator then effectively starts the experiment. 
 
-![pipeline](/docs/MM_diagram_git2.png "The main workflow for MicroMator-driven experiments.")
+![pipeline](docs/MM_diagram_git2.png "The main workflow for MicroMator-driven experiments.")
 
 **Events** are defined by combining a **Trigger** and an **Effect**. Events are by default instantiated after image acquisition. The Trigger function is then executed to test whether the Effect should be applied. Effects can have very generic software or hardware actions. Generally useful triggers and effects are provided with MicroMator (Events module), and more can be found in ExampleExperiments. 
 
@@ -45,7 +45,7 @@ ___
 #### Requirements:
 - Windows (only tested with **Windows 10**)
 - Python **3.6** 
-  [How to switch python versions using anaconda](/docs/python3x_to36.md)
+  [How to switch python versions using anaconda](docs/python3x_to36.md)
 - Specific Micromanager 2.0 beta version. Link to the [.exe](https://valelab4.ucsf.edu/~MM/nightlyBuilds/2.0.0-beta/Windows/MMSetup_64bit_2.0.0-beta3_20171106.exe)
 - Specific compilation of the micromanager python wrapper. Link to the [github](https://github.com/zfphil/micro-manager-python3)
 
@@ -79,13 +79,13 @@ This information should then saved in MicroManager as .acq and .pos files.
 Please note that this file could be taken from a previous experiment if the main loop is unchanged.
 - **.pos** file is also a json file that is generated when saving the saved positions from Micromanager’s position window.
 
-We describe [here](/docs/python3x_to36.md) how this can be done in MicroManager.
+We describe [here](docs/Saving_acq_and_pos_data.md) how this can be done in MicroManager.
 
 Then **MicroManager should be closed**. Closing MicroManager is necessary because the python API cannot load the MicroManager configuration if it's already loaded by the MicroManager GUI.
 
 Then the MicroMator configuration GUI is started by calling ```micromator``` without any option. This will open a window that will allow the user to select the different modules and options needed for his experiment.
 
-![multidwindow](/docs/MM_GUI_git.png "MicroMator configuration GUI")
+![multidwindow](docs/MM_GUI_git.png "MicroMator configuration GUI")
 
 The various modules are described below in the software description section.
 
@@ -132,7 +132,7 @@ However, new modules can be incorporated. An analysis module must contain:
 - An ```Analysis``` class with a ```looper()``` method.
 the *looper* method is called after every new frame and should go through all the newly acquired images after every new timestep.
 
-Here is a link to a detailed guide on how to implement a new [Analysis module](/docs/analysis_details.md)
+Here is a link to a detailed guide on how to implement a new [Image Analysis module](docs/analysis_details.md)
 
 When the analysis is done, the data is stored in relevant structures explained below.
 
