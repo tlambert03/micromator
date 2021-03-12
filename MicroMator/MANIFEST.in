@@ -1,0 +1,8 @@
+include README.md MANIFEST.in
+include requirements.txt
+include versioneer.py
+include MicroMator/_version.py
+recursive-include MicroMator *.json
+recursive-include MicroMator/GUI *.ico
+recursive-include MicroMator/GUI *.png
+recursive-include MicroMator/ImageAnalysis/Cellstar *.m

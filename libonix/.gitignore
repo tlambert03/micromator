@@ -1,0 +1,7 @@
+*.pyc
+*.[oa]
+/.project
+/.pydevproject
+.settings
+.ropeproject
+__pycache__

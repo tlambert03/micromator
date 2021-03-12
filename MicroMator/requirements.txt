@@ -1,0 +1,6 @@
+setuptools
+scikit_image
+pandas
+scipy
+natsort
+Pillow

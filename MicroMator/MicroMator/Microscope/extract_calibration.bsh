@@ -1,0 +1,67 @@
+import org.micromanager.projector.internal.*;
+import org.micromanager.projector.ProjectorActions;
+import org.micromanager.PropertyMap;
+import java.awt.Polygon;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import com.jayway.jsonpath.JsonPath;
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+setAccessibility(true); //need this otherwise can't acess the mapping
+
+c = mm.getCore(); //get instance of the core
+
+dev_ = ProjectorActions.getProjectionDevice(mm); //get the SLM device
+
+map = ProjectorActions.loadMapping(mm, dev_); //get the mapping
+
+
+group = mmc.getAvailableConfigGroups().get(0); //get 1rst and only group we have
+config = mmc.getCurrentConfig(group); //get actual config
+
+FileReader reader = new FileReader("C:\\Users\\lifeware\\Documents\\MicroMator\\last_MicroMator_exp_parameters.json"); //read .json at location of default options
+JsonObject jsonObject = new JsonParser().parse(reader).getAsJsonObject(); //transform it into JsonObject
+
+//extract relevant info
+micromator_options = jsonObject.get("FOLDER_PARAMETERS");
+exp_folder = micromator_options.get("exp_folder");
+user = micromator_options.get("user");
+project_name = micromator_options.get("project_name");
+exp_name = micromator_options.get("exp_name");
+use_date = micromator_options.get("usedate").getAsBoolean();
+date = "";
+
+if (use_date == true){
+	fdate = Calendar.getInstance();
+	year = fdate.get(Calendar.YEAR).toString();
+	day = fdate.get(Calendar.DAY_OF_MONTH).toString();
+	month = fdate.get(Calendar.MONTH).toString();
+	m = Integer.parseInt(month)+1;
+	m = m.toString();
+	date = year+"-"+m+"-"+day+"_";
+	}
+
+
+micromator_exp = exp_folder.getAsString()+"\\"+user.getAsString()+"\\"+project_name.getAsString()+"\\"+date+exp_name.getAsString()+'\\'+"Protocols\\"; //create micromator path to exp
+print(micromator_exp);
+PrintWriter writer = new PrintWriter(micromator_exp+"affines"+"_"+group+"_"+config+".txt", "UTF-8"); //create file to write to
+
+Iterator it = map.entrySet().iterator();
+String newLine = System.getProperty("line.separator");
+
+//write the affine transforms to the file
+while (it.hasNext()) {
+	Map.Entry pair = (Map.Entry)it.next();
+	//print(pair.getKey().getBounds2D() + " = " + pair.getValue());
+	writer.print(pair.getKey().getBounds2D() + " = " + pair.getValue() + newLine);
+	it.remove(); // avoids a ConcurrentModificationException
+}
+writer.close();
+print("did calibration for channel:");
+print(config);
+print("Done writing affine file!");

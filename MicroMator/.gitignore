@@ -1,0 +1,17 @@
+*.[oa]
+*.pyc
+/CoreLogs/
+/Data/
+.pydevproject
+.settings
+.ropeproject
+.project
+__pycache__
+.asv
+/.eggs/
+*.egg-info
+dist
+build
+build.txt
+install_micromator.bat
+micromator_install.bat

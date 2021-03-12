@@ -1,0 +1,63 @@
+{
+    "FOLDER_PARAMETERS" : {"platform": "Inbio",
+                         "user": "StevenFletcher",
+                         "project_name": "test",
+                         "exp_name": "test",
+                         "exp_folder": "D:\\lifeware\\Experiments",
+                         "usedate": true,
+                         "automm": false
+                       },
+    "ANALYSIS_SOFTWARE" : {"cellstar" : {"module": "C:\\Users\\lifeware\\workspace\\MicroMator\\MicroMator\\ImageAnalysis\\cellstar\\analysis_caller.py",
+                                         "parameters": {"file" : "C:\\Users\\lifeware\\Documents\\MicroMator\\DefaultParametersTest.m"}},
+                          "numpy": {"module" : "C:\\Users\\lifeware\\workspace\\MicroMator\\MicroMator\\ImageAnalysis\\numpy\\analysis_caller.py",
+                                    "parameters":{"pixeldat": "mean",
+                                                  "background": 190}
+                                                 },
+                          "SegMator":{"module": "C:\\Users\\lifeware\\workspace\\MicroMator\\MicroMator\\ImageAnalysis\\SegMator\\analysis_caller.py",
+                                     "parameters": {"model": "C:\\Users\\lifeware\\workspace\\segmator\\models\\unet_yeast_seg_new_v3.hdf5",
+                                                    "input_size_x": 1024,
+                                                    "input_size_y": 1024,
+                                                    "depth": 1,
+                                                    "fluo_channel": true,
+                                                    "new_channels": false}
+                                                   },
+                          "MyCustomModule":{"module": "my/path/to/module/analysis_caller.py",
+                                            "parameters":{"option1": "value1",
+                                                          "option2": true,
+                                                          "option3": 1,
+                                                          "option4": 2.0,
+                                                          "optionfile": "Path\\to\\option.file"
+                                                          }
+                                            }
+                        },
+    "MICROFLUIDIC_PARAMETERS" : {"module": "C:\\Users\\lifeware\\workspace\\libonix\\manual_run.py",
+                            "step_script": "cellasic_protocol.txt",
+                            "expfile": "D:\\lifeware\\Documents\\ONIX2\\Experiments\\dummy_exp.OnixExp",
+                            "onix2location": "C:\\Program Files (x86)\\EMD Millipore\\CellASIC\\ONIX2\\ONIX2.exe",
+                            "autoonix2": false
+                         },
+    "MICROMANAGER_PARAMETERS" : {"mmconfig":"D:\\lifeware\\Documents\\InBio_gamma.cfg",
+                               "mmsimulator":"D:\\lifeware\\Documents\\simulator_bis.cfg",
+                               "micromanagerlocation":"C:\\Program Files\\Micro-Manager-2.0gamma_20190603",
+                               "imageJ":"D:\\lifeware\\Documents\\Fiji\\Fiji.app\\ImageJ-win64.exe",
+                               "brightfield":"BF",
+                               "config":"Acquisition",
+                               "dmdallpixel": false,
+                               "binning": false,
+                               "useAFC": true,
+                               "Simulation": false,
+                               "useZforpos": false,
+                               "complexeprotocol": false,
+                               "_comment": "XYStage ZDrive AutoFocus #double quotes are necessary .... mmversion can be gamma or beta"
+                             },
+    "EVENTS_PARAMETERS" : {"creator": "C:\\path\\to\\my\\example_event_creator.py"
+                          },
+    "MODEL": {"module": "C:\\Users\\lifeware\\workspace\\stoched\\get_model.py",
+              "parameters": { "n_frames_between_update" : 2,
+                              "measurement_period" : 3,
+                              "readout_key" : "RHOD-DIRECT mean",
+                              "stopframe": 124,
+                              "pop": false
+                            }
+             }
+}
