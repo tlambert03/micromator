@@ -57,7 +57,7 @@ pip installation is currently not available, coming soon.
 ```
 
 #### Installing after cloning the repository:
-In the MicroMator\bin\ folder you should find a file named micromator_install.bat; Edit this file changing the path on the first line with the path to your own MicroMator folder, then run micromator_install.bat in a command shell.
+In the ```MicroMator\bin\``` folder you should find a file named ```micromator_install.bat```; Edit this file changing the path on the first line with the path to your own MicroMator folder, then run ```micromator_install.bat``` in a command shell.
 
 
 **Please make sure micromanager's python library is in the python path.** In order to do so add a custom.pth file in the site-packages folder. In this file add micromanager like so:
@@ -115,10 +115,10 @@ Options:
    -gui         if enabled, disables all GUI.
    -path        if enabled, reads subsequent path to .json file
 ```
-The MicroMator_parameters.json file looks like [this](docs/parameters_json_file.png), it is created in the protocols folder when you launch MicroMator using the GUI. You can get the MicroMator_parameters.json file from an experiment and use it for subsequent similar experiment editing the path in the "FOLDER_PARAMETERS" part, without using the GUI. When the parameters of a given module are set to ```false``` this module will be disabled (like the microfluidic module in the example image)
+The MicroMator_parameters.json file looks like [this](docs/parameters_json_file.png), it is created in the protocols folder when you launch MicroMator using the GUI. You can get the MicroMator_parameters.json file from an experiment and use it for subsequent similar experiment editing the path in the ```"FOLDER_PARAMETERS"``` part, without using the GUI. When the parameters of a given module are set to ```false``` this module will be disabled (like the microfluidic module in the example image)
 
 To launch MicroMator using your json file you need to:
-1. create the experiment folder, and inside it the protocols folder
+1. create the experiment folder, and inside it the ```Protocols``` folder
 2. put in the protocols folder the .acq, .pos, and .json files [example](docs/protocols_folder.png)
 3. run this command:
 ```
@@ -127,7 +127,7 @@ micromator.bat -path "Path_to_your_experiments_folder\Your_UserName\year-month-d
 In Windows you can just drag and drop the json file in your command window to get the path
 
 #### Additional option to save the command window log
-MicroMator has its own logging system you can check ing the ```Logs\micromator.log``` file aafter an experiment. However if you are designing custom events and module you may be interested in logging what happens in the command shell (Python errors, Python print()). To do this you have to:
+MicroMator has its own logging system you can check ing the ```Logs\micromator.log``` file after an experiment. However if you are designing custom events and modules you may be interested in recording what happens in the command shell (Python errors, Python print()). To do this you have to:
 1. create the ```\Logs``` folder as well in your experiment folder
 2. create an empty text file named in this example ```powershell_log.tx``` in the Logs folder
 3. run Micromator with this command:
