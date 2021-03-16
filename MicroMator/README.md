@@ -52,8 +52,13 @@ ___
 
 #### Installing with pip:
 ```
-pip install -i https://test.pypi.org/simple/ MicroMator
+<!-- pip install -i https://test.pypi.org/simple/ MicroMator -->
+pip installation is currently not available, coming soon.
 ```
+
+#### Installing after cloning the repository:
+In the MicroMator\bin\ folder you should find a file named micromator_install.bat; Edit this file changing the path on the first line with the path to your own MicroMator folder, then run micromator_install.bat in a command shell.
+
 
 **Please make sure micromanager's python library is in the python path.** In order to do so add a custom.pth file in the site-packages folder. In this file add micromanager like so:
 ```
@@ -83,13 +88,16 @@ We describe [here](docs/Saving_acq_and_pos_data.md) how this can be done in Micr
 
 Then **MicroManager should be closed**. Closing MicroManager is necessary because the python API cannot load the MicroManager configuration if it's already loaded by the MicroManager GUI.
 
-Then the MicroMator configuration GUI is started by calling ```micromator``` without any option. This will open a window that will allow the user to select the different modules and options needed for his experiment.
+### Launching MicroMator from the MicroMator GUI
+The MicroMator configuration GUI is started by calling ```micromator.bat``` in a command shell. This will open a window that will allow the user to select the different modules and options needed for his experiment.
 
 ![multidwindow](docs/MM_GUI_git.png "MicroMator configuration GUI")
 
 The various modules are described below in the software description section.
 
-Once the customization GUI is closed and the options saved, MicroMator will generate a set of folders that will act as storage for all the data relevant to the current experiment. The .acq and .pos files should be placed in Protocols[path?] and the experiment starts.
+Once the customization GUI is closed and the options saved, MicroMator will generate a set of folders that will act as storage for all the data relevant to the current experiment:
+![folder structure](docs/folder_structure.png "The folders created by MicroMator for each experiment")
+The .acq and .pos files should be placed in Protocols.
 Readying up will initiate the loading of the configuration file by the Microscope Controller Module.
 When the user is ready, pressing the start button will launch the experiment.
 
