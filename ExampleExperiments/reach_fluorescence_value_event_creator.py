@@ -14,7 +14,7 @@ class effect_augment_Exposure:
     def __init__(self, mmc, value):
         '''Args:
             mmc: micromator instance
-            value(float): the new exposure value
+            value(float): how much we raise the exposure
         '''
         self.mmc = mmc
         self.value = value
@@ -29,7 +29,8 @@ class trigger_fluorescence_below_treshold:
     '''
     def __init__(self, mmc, treshold):
         '''Args:
-            list_frame(list): a list of int
+            mmc: micromator instance
+            threshold: a number (int or float)
         '''
         self.mmc = mmc
         self.treshold = treshold
@@ -55,8 +56,7 @@ def create_events(mmc, globaldict):
     '''
     #list where all the created events are put
     events_list = []
-    #list of all Positions
-
+    
     mytrigger = trigger_fluorescence_below_treshold(mmc, 500)
     myeffect = effect_augment_Exposure(mmc, 100)
 

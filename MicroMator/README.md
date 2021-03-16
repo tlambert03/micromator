@@ -156,11 +156,14 @@ Once the metadata for the experiment is set Micromator's Microscopy module will 
 
 Once an experiment has started, MicroMator will initialize the images generated.
 MicroMator comes with 2 default image analysis modules, CellStar & an average pixel value calculator that uses numpy.
+To use the numpy, cellstar or segmator (after installing segmator) image analyzer you need to give to MicroMator as Analysis module path the path of the corresponding ```analysis_caller.py``` file in ```MicroMator\MicroMator\ImageAnalysis``` like in [the .json parameters example](docs/parameters_json_file.png).
+
 However, new modules can be incorporated. An analysis module must contain:
 - An ```Analysis``` class with a ```looper()``` method.
 the *looper* method is called after every new frame and should go through all the newly acquired images after every new timestep.
 
 Here is a link to a detailed guide on how to implement a new [Image Analysis module](docs/analysis_details.md)
+You can take example on the numpy module to get started (```MicroMator\MicroMator\ImageAnalysis\numpy\analysis_caller.py```)
 
 When the analysis is done, the data is stored in relevant structures explained below.
 
@@ -237,73 +240,77 @@ When the experiment starts, MicroMator creates various folders & subfolders to s
 
 
 #### Event module
+To run events during your ecperiment you will need to enable the Event module, and to give the path to your event creator, which is a .py file specific to your experiment, we take the example of ```ExampleExperiments\reach_fluorescence_value_event_creator.py```. The event creator file must contain a create_events function that returns a list of event objects as shown in the examples below.
 
-- the *Trigger* object, that must contain a ```check(*args, globadict)``` function, that should return ``True`` when the event needs to be triggered (i.e. – number of cells > 200, it’s 15:30, etc…) or False.
-
-*Trigger example*
-
-```python
-class Exptime:
-    '''trigger when given argument equals global timer
-    '''
-    def __init__(self, arguments, globaldict):
-        '''Args:
-            arguments(int): an int representing time in seconds
-            globaldict(dict): the dictionnary with all the global signals used to communicate betweeen different modules.
-          example of one key of this dictionnary: 'INIT': GLOBALVARS.Value('i', False), #Bool that contains the Start signal for the GUI & the Acqu loop
-        '''
-        self._value = arguments
-        self.globaldict = globaldict
-
-    def check(self, globaldict):
-        '''will return True if self.globaldict['EXPTIMER'].value == value
-        Args:
-            globaldict(dict): the dictionnary with all the global signals used to communicate betweeen different modules.
-          example of one key of this dictionnary: 'INIT': GLOBALVARS.Value('i', False), #Bool that contains the Start signal for the GUI & the Acqu loop
-        '''
-        trigger = self._value == globaldict['EXPTIMER'].value
-        if trigger:
-            logger('timed event at {} triggered'.format(globaldict['EXPTIMER'].value))
-        return trigger
-```
-
-- the *Effect* object, that must contain an ```act(*args, globaldict)``` function. This function doesn’t need to return anything as it’s calling is only when the *Trigger* object is True. In this function the user will write what the effect of the Event is when it’s triggered.
-
-*Effect example*
-
-```python
-class Open_channel:
-    '''this effector method opens channel
-    '''
-    def __init__(self, channel, acq_engine):
-        '''Args:
-            channel(object) : the channel wished to use for pic
-            acq_engine(object): the microscope scripting object
-        '''
-        self.channel = channel
-        self.acq_engine = acq_engine
-
-    def act(self, globaldict=None):
-        '''this effector method opens the given channel
-        Args:
-            position(object): the Position object
-            globaldict(dict): the dict with all the global signals
-        '''
-        logger(self.channel)
-        self.acq_engine.mmc.setConfig(self.acq_engine.config, self.channel.name)
-        self.acq_engine.mmc.setExposure(self.channel.exposure)
-        self.acq_engine.mmc.waitForSystem()
-```
-
-
-All the *Events* are then created in a python function that return the list of *Event* objects
-
+Steps to create an event:
+1. Create a *Trigger* object, that must contain a ```check(*args, globadict)``` function, that should return ``True`` when the event needs to be triggered (i.e. – number of cells > 200, it’s 15:30, etc…) or False., you can also import a generic pre-written trigger from ```MicroMator\MicroMator\Events\trigger.py```.
+2. Create an *Effect* object, that must contain an ```act(*args, globaldict)``` function. This function doesn’t need to return anything as it’s calling is only when the *Trigger* object is True. In this function the user will write what the effect of the Event is when it’s triggered. Generic pre-written effects can be imported from ```MicroMator\MicroMator\Events\effect.py```.
+3. create the *Event* object:
 ```python
 import MicroMator.Events.manager as manager
-import MicroMator.Events.trigger as trigger
-import MicroMator.Events.effect as effect
-from DataManagement.protocol_structure import Channel
+my_event = manager.Event(mytrigger, myeffect)
+```
 
+Example:(creator in ```ExampleExperiments\reach_fluorescence_value_event_creator.py```) we want to image fluorescent object without having a too strong exposure while seeing enough fluorescence. We want the object fluorescence to be at 500 (pixel value). wil will set up an experiment with a 10ms fluorescent channel exposure, and add an event that will raise this exposure until we reach this fluorescence value. The Analysis module is enabled using numpy as in the MicroMator_parameters.json example file.
+
+```python
+import os
+import pandas as pd
+import MicroMator.Events.manager as manager
+from MicroMator.FileManagement import logger
+```
+
+*Trigger:*
+
+```python
+class trigger_fluorescence_below_treshold:
+    '''triggers if the fluorescence value measured by numpy is below the treshold
+    '''
+    def __init__(self, mmc, treshold):
+        '''Args:
+            mmc: micromator instance
+            threshold: a number (int or float)
+        '''
+        self.mmc = mmc  #the micromator object that holds all the informations, modules etc..
+        self.treshold = treshold    #we will give this threshold as an argument to the trigger when creating the event, in our example we will give 500
+
+    def check(self, globaldict):    #Your check() function must take (self,globaldict) as args, globaldict holds information for modules to communicate between each other
+       '''This check checks if the fluorescence value measured by numpy is below the treshold
+        '''
+        numpy_data_path = os.path.join(self.mmc.folder_manager_obj.analysis_path, 'data_0.csv')     
+        data = pd.read_csv(numpy_data_path) #retrieving the numpy analysis results in year-month-day_experiment_name\Analysis\data_0.csv
+        v = float(data['CFP-DIRECT'])
+        print("TRIGGER: fluo value with current exposure: ", v, " wanted value: ",self.treshold)
+        if v < self.treshold: #comparing last frame fluo value to our treshold to see if we need to raise the exposure
+            return True
+        else:
+            return False
+```
+
+*Effect:*
+
+```python
+class effect_augment_Exposure:
+    '''this class augments the exposure of channel 1 (channel 0 is bright field, channel 1 is the first channel you set after Bright field in micromanager)
+    '''
+    def __init__(self, mmc, value):
+        '''Args:
+            mmc: micromator instance
+            value(float): how much we raise the exposure
+        '''
+        self.mmc = mmc
+        self.value = value
+
+    def act(self, globaldict):
+        '''this effector changes the exposure'''
+        logger('changed the Exposure({}) to new value {} '.format(self.mmc.protocol.channel_list[1].exposure, self.mmc.protocol.channel_list[1].exposure + self.value), message_type='normal', module="event") #logging what we change
+        self.mmc.protocol.channel_list[1].exposure = self.mmc.protocol.channel_list[1].exposure + self.value    #editing the mmc.protocol object to change the acquisition parameters
+```
+
+
+*Event creator funtion*
+
+```python
 def create_events(mmc, globaldict):
     '''this is the functions that users will use to define their events
     Args:
@@ -311,26 +318,12 @@ def create_events(mmc, globaldict):
         globaldict(dict): the dictionnary with all the global signals used to communicate betweeen different modules.
           example of one key of this dictionnary: 'INIT': GLOBALVARS.Value('i', False), #Bool that contains the Start signal for the GUI & the Acqu loop
     '''
-    #Global EVENT parameters
     #list where all the created events are put
     events_list = []
-    #the acquisition engine instance
-    acq_engine = mmc
-    #the Frame object instance where the data from the image analysis is stored
-    dataframe = mmc.dataframe
-    #list of all Positions
-    allpos = mmc.positions
+    mytrigger = trigger_fluorescence_below_treshold(mmc, 500)
+    myeffect = effect_augment_Exposure(mmc, 100)
 
-    #SPECIFIC EVENT: trigger channel CFP with 120 exposure 100 seconds into experiment
-    #create the trigger
-    mychannel = Channel('EVENT', name='CFP', exposure=120)
-    mytrigger = trigger.Exptime(100)
-    #create the effect
-    myeffect = effect.Open_channel(mychannel, mmc)
-    #create the event
-    event_blue_light_if_time = manager.Event(mytrigger, myeffect)
-    #add it to the list
-    events_list.append(event_blue_light_if_time)
-
+    event = manager.Event(mytrigger, myeffect, globaldict, name='exposure adjustment')
+    events_list.append(event)
     return events_list
 ```
