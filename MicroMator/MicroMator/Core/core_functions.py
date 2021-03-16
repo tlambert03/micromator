@@ -163,8 +163,7 @@ class MicroMator():
             self.analysisthread.start()
 
         if self.options['MODEL']:
-            #model = load_custom_module_v2(self.options['MODEL']['module'])
-            import stoched.get_model as model
+            model = load_custom_module_v2(self.options['MODEL']['module'])
             n_frames_between_update = self.options['MODEL']['parameters']['n_frames_between_update']
             measurement_period = self.options['MODEL']['parameters']['measurement_period']
             readout_key = self.options['MODEL']['parameters']['readout_key']

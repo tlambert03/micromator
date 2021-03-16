@@ -327,3 +327,26 @@ def create_events(mmc, globaldict):
     events_list.append(event)
     return events_list
 ```
+
+#### Model module
+When enabling this module you will provide the path to a .py file, MicroMator will launch the ```looper()``` function inside at the beginning of the experiment in a thread. From then you can do what you want in this looper function, wait for frames, run simulaion etc.. Check out ```MicroMator\MiroMator\Core\core_function.py, lines 166-186``` to see how parameters are imported from the ```MicroMator_parameters.json``` file and how the module is launched. You can take example on the model we used for model-predictive control of yeast gene expression in ```stoched\get_model.py```.
+
+### Microfluidics module
+When enabling this module you will provide the path to a .py file, MicroMator will import it and launch the ```initializer()``` function inside at the beginning of the experiment. You can check the libonix repository that holds the microfluidics module we use in ```manual_run.py``. Libonix is meant to work with a CellASIC ONIX2 microfluidic machine.
+
+### Discord module
+This module allows you to inspect your experiment from anywhere using a Discord Bot in your discord server. The bot will give you information about when the experiment starts and ends, and through commands you can ask him to show you images from the experiment.
+
+Steps to make the discord module work:
+
+1. Have a discord server or create one
+https://www.howtogeek.com/364075/how-to-create-set-up-and-manage-your-discord-server/
+
+2. Create a channel in your discord dedicated to your bot
+
+3. Create a discord webhook linked to this channel (in server settings -> integrations -> webhooks) *The webhook URL is what you give to the DISCORD Module when you launch MicroMator from the json file, [example](docs/discord_options.png)* 
+
+4. Create a Discord Bot user 
+https://realpython.com/how-to-make-a-discord-bot-python/
+
+5. When your Bot is created, added to your server, and given admin rights, get the bot Token and put it at the end of the ```MicroMatorBot.py``` file at the space specified on the last line.
