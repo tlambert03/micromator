@@ -12,7 +12,7 @@ Software for microscopy automation are essential to support reproducible high-th
   - if there is more than 100 cells in the field of view, then open a microfluidic valve,
   - if mean cell fluorescence exceeds 1000 au, then shine light on cells at the border of microcolonies using a micromirror device,
   - if the focus is lost, then warn the user with a message on Discord,
-- MicroMator is written in **Python** and uses [Micromanager](https://micro-manager.org/), a reference cross-platform software for controling microscopes, and its Python library [MMCorePy](https://micro-manager.org/wiki/Using_the_Micro-Manager_python_library),
+- MicroMator is written in **Python** and uses [Micromanager](https://micro-manager.org/), a reference cross-platform software for controlling microscopes, and its Python library [MMCorePy](https://micro-manager.org/wiki/Using_the_Micro-Manager_python_library),
 - MicroMator has a **modular design** and can be easily extended,
 - MicroMator's current capabilities are the support for **real-time image analysis** for brightfield yeast segmentation and tracking using [SegMator](../segmator/), support for the CellAsic Onix **microfluidics platform** via a web application framework, support for the Andor Mosaic **DMD** via the MicroManager interface, and support for **Discord communication**. MicroMator can also use the Matlab tool [CellStar](https://www.cellstar-algorithm.org/).
 - MicroMator also has a **comprehensive data & metadata organization** and an **extensive logging** system.
@@ -20,11 +20,11 @@ ___
 
 ## How does MicroMator work?
 
-The proper functionning of MicroMator necessitates that MicroManager is properly configured. This has to be done only once.
+The proper functioning of MicroMator necessitates that MicroManager is properly configured. This has to be done only once.
 
 For each experiment, 
 1) the user launches the MicroManager GUI to define and save reference imaging positions and the main acquisition loop,
-2) the user launches the MicroMator GUI to specify experiment-specific data, such as the path to the experiment folder or to the modules that are used. This includes the path to the event creator file defining the reactiveness. Alternatively a json file can be used to avoid manual interactions,
+2) the user launches the MicroMator GUI to specify experiment-specific data, such as the path to the experiment folder or to the modules that are used. This includes the path to the event creator file defining the reactiveness. Alternatively, a .json file can be used to avoid manual interactions,
 3) The Microscope Controller Module of MicroMator then effectively starts the experiment. 
 
 ![pipeline](docs/MM_diagram_git2.png "The main workflow for MicroMator-driven experiments.")
@@ -33,7 +33,7 @@ For each experiment,
 
 The software consists of a few different modules:
 - The **Microscope module**, that is in charge of acquiring the raw images, according to the acquisition protocol, the different channels and positions the user has pre-set at the start of the experiment, and the past sequence of events.
-- The **ImageAnalysis module**, that can use different tools to analyse raw images. 
+- The **ImageAnalysis module**, that can use different tools to analyze raw images. 
 - The **Event module**, that instantiate the relevant events, test their trigger function and potentially implements their effects.
 - The **File Management module**, that create a folder structure for each experiment and stores all the relevant information,
 - The **Data Management modules**, that manages images, data analysis results and experiment metadata.
@@ -104,7 +104,7 @@ Readying up will initiate the loading of the configuration file by the Microscop
 When the user is ready, pressing the start button will launch the experiment.
 
 ### Launching MicroMator from the MicroMator_parameters.json path
-MicroMator can also be started without the configuration GUI. Micromator is then launched with the ``-path`` option to provide a MicroMator configuration file.
+MicroMator can also be started without the configuration GUI. MicroMator is then launched with the ``-path`` option to provide a MicroMator configuration file.
 Below are all the available options:
 ```
 Options:
@@ -124,17 +124,17 @@ To launch MicroMator using your json file you need to:
 ```
 micromator.bat -path "Path_to_your_experiments_folder\Your_UserName\year-month-day_Current_Experiment_name\Protocols\MicroMator_parameters.json"
 ```
-In Windows you can just drag and drop the json file in your command window to get the path
+You can just drag and drop the json file in your command window to get the path
 
 #### Additional option to save the command window log
-MicroMator has its own logging system you can check ing the ```Logs\micromator.log``` file after an experiment. However if you are designing custom events and modules you may be interested in recording what happens in the command shell (Python errors, Python print()). To do this you have to:
+MicroMator has its own logging system you can checking the ```Logs\micromator.log``` file after an experiment. However if you are designing custom events and modules you may be interested in recording what happens in the command shell (Python errors, Python print()). To do this you have to:
 1. create the ```\Logs``` folder as well in your experiment folder
 2. create an empty text file named in this example ```powershell_log.tx``` in the Logs folder
-3. run Micromator with this command:
+3. run MicroMator with this command:
 ```
-micromator.bat -path "Path_to_your_experiments_folder\Your_UserName\year-month-day_Current_Experiment_name\\Protocols\MicroMator_parameters.json" *> Path_to_your_experiments_folder\Your_UserName\year-month-day_Current_Experiment_name\\Logs\powershell_log.txt
+micromator.bat -path "Path_to_your_experiments_folder\Your_UserName\year-month-day_Current_Experiment_name\Protocols\MicroMator_parameters.json" *> Path_to_your_experiments_folder\Your_UserName\year-month-day_Current_Experiment_name\Logs\powershell_log.txt
 ```
-This will disable all command shell prints and put them in the text file instead, you will need to open this text file with a text editor that refresh in real time (ike Notepad++ Monitor option) in order to know when Micromator is ready.
+This will disable all command shell prints and put them in the text file instead, you will need to open this text file with a text editor that refresh in real time (like Notepad++ Monitor option) in order to know when MicroMator is ready.
 
 ___
 
@@ -150,7 +150,7 @@ MicroMator uses Micromanager as a base for controlling the microscope. Micromana
 Here is a link to the [Micromanager wiki](https://micro-manager.org/wiki/Micro-Manager%20Project%20Overview)
 
 As explained previously, micromanager's GUI is used to generate the experiments initial conditions, such as the number of time steps, the different channels and the interesting positions for the user.
-Once the metadata for the experiment is set Micromator's Microscopy module will read, save this data and then execute the acquisition.
+Once the metadata for the experiment is set MicroMator's Microscopy module will read, save this data and then execute the acquisition.
 
 #### Image Analysis module
 
@@ -240,7 +240,7 @@ When the experiment starts, MicroMator creates various folders & subfolders to s
 
 
 #### Event module
-To run events during your ecperiment you will need to enable the Event module, and to give the path to your event creator, which is a .py file specific to your experiment, we take the example of ```ExampleExperiments\reach_fluorescence_value_event_creator.py```. The event creator file must contain a create_events function that returns a list of event objects as shown in the examples below.
+To run events during your experiment you will need to enable the Event module, and to give the path to your event creator, which is a .py file specific to your experiment, we take the example of ```ExampleExperiments\reach_fluorescence_value_event_creator.py```. The event creator file must contain a create_events function that returns a list of event objects as shown in the examples below.
 
 Steps to create an event:
 1. Create a *Trigger* object, that must contain a ```check(*args, globadict)``` function, that should return ``True`` when the event needs to be triggered (i.e. – number of cells > 200, it’s 15:30, etc…) or False., you can also import a generic pre-written trigger from ```MicroMator\MicroMator\Events\trigger.py```.
@@ -251,7 +251,7 @@ import MicroMator.Events.manager as manager
 my_event = manager.Event(mytrigger, myeffect)
 ```
 
-Example:(creator in ```ExampleExperiments\reach_fluorescence_value_event_creator.py```) we want to image fluorescent object without having a too strong exposure while seeing enough fluorescence. We want the object fluorescence to be at 500 (pixel value). wil will set up an experiment with a 10ms fluorescent channel exposure, and add an event that will raise this exposure until we reach this fluorescence value. The Analysis module is enabled using numpy as in the MicroMator_parameters.json example file.
+Example:(creator in ```ExampleExperiments\reach_fluorescence_value_event_creator.py```) we want to image fluorescent object without having a too strong exposure while seeing enough fluorescence. We want the object fluorescence to be at 500 (pixel value). We will set up an experiment with a 10ms fluorescent channel exposure, and add an event that will raise this exposure until we reach this fluorescence value. The Analysis module is enabled using numpy as in the MicroMator_parameters.json example file.
 
 ```python
 import os
@@ -271,7 +271,7 @@ class trigger_fluorescence_below_treshold:
             mmc: micromator instance
             threshold: a number (int or float)
         '''
-        self.mmc = mmc  #the micromator object that holds all the informations, modules etc..
+        self.mmc = mmc  #the micromator object that holds all the information, modules etc..
         self.treshold = treshold    #we will give this threshold as an argument to the trigger when creating the event, in our example we will give 500
 
     def check(self, globaldict):    #Your check() function must take (self,globaldict) as args, globaldict holds information for modules to communicate between each other
@@ -308,7 +308,7 @@ class effect_augment_Exposure:
 ```
 
 
-*Event creator funtion*
+*Event creator function*
 
 ```python
 def create_events(mmc, globaldict):
@@ -329,7 +329,7 @@ def create_events(mmc, globaldict):
 ```
 
 #### Model module
-When enabling this module you will provide the path to a .py file, MicroMator will launch the ```looper()``` function inside at the beginning of the experiment in a thread. From then you can do what you want in this looper function, wait for frames, run simulaion etc.. Check out ```MicroMator\MiroMator\Core\core_function.py, lines 166-186``` to see how parameters are imported from the ```MicroMator_parameters.json``` file and how the module is launched. You can take example on the model we used for model-predictive control of yeast gene expression in ```stoched\get_model.py```.
+When enabling this module you will provide the path to a .py file, MicroMator will launch the ```looper()``` function inside at the beginning of the experiment in a thread. From then you can do what you want in this looper function, wait for frames, run simulations etc.. Check out ```MicroMator\MiroMator\Core\core_function.py, lines 166-186``` to see how parameters are imported from the ```MicroMator_parameters.json``` file and how the module is launched. You can take example on the model we used for model-predictive control of yeast gene expression in ```stoched\get_model.py```.
 
 ### Microfluidics module
 When enabling this module you will provide the path to a .py file, MicroMator will import it and launch the ```initializer()``` function inside at the beginning of the experiment. You can check the libonix repository that holds the microfluidics module we use in ```manual_run.py``. Libonix is meant to work with a CellASIC ONIX2 microfluidic machine.
