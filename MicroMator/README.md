@@ -334,7 +334,7 @@ class effect_augment_Exposure:
         logger('changed the Exposure({}) to new value {} '.format(self.mmc.protocol.channel_list[1].exposure, self.mmc.protocol.channel_list[1].exposure + self.value), message_type='normal', module="event") #logging what we change
         self.mmc.protocol.channel_list[1].exposure = self.mmc.protocol.channel_list[1].exposure + self.value    #editing the mmc.protocol object to change the acquisition parameters
 ```
-This effect changes the exposure in the protocol object of the micromator python instance (mmc). In this example ```mmc.protocol.channel_list``` has 2 elements, the first is the Bright field channel (see in the [.acq file](docs/demo_experiment/Protocols/acqusettings.acq)), and the second is the CFP-DIRECT channel. We edit ```mmc.protocol.channel_list[1].exposure``` to change the exposure of the main acquisition loop.
+This effect changes the exposure in the protocol object of the micromator python instance (mmc). In this example ```mmc.protocol.channel_list``` has 2 elements, the first is the Bright field channel (see in the [.acq file](docs/demo_experiment/Protocols/acqusettings.acq)), and the second is the CFP-DIRECT channel. We edit ```mmc.protocol.channel_list[1].exposure``` to change the exposure of CFP acquisition in the main acquisition loop. We also use the logger micromator module to keep track of what the event does (this will be logged in ```micromator.log``` during the experiment)
 
 *Event creator function*
 
