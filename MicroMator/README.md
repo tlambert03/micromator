@@ -67,9 +67,9 @@ C:\My\Library
 D:\Some\Other\Path
 ```
 
-The user is expected to edit the *default_options.json*
-file and input the correct paths and device names to the various modules (this should only be done once).
+After installing micromator, the user is has to edit the *default_options.json* file in a text editor. This file will be in your python installation folder for example with Miniconda3 it will be in  ```\Miniconda3\Lib\site-packages\MicroMator```. The user needs to input the correct paths and device names to the various modules (this should only be done once, those are the default path for each of the modules, you can set the dictionary of each module to false if you dont plan to use them)
 
+Installation should take around 20-30min for MicroMator, the required packages can be found in [requirements.txt](requirements.txt). If you want to use segmator it may take more time because you will need to install tensorflow.
 A good understanding of Micromanager will help greatly. The Micromanager user guide is [here](https://micro-manager.org/wiki/Micro-Manager_User%27s_Guide)
 
 ___
