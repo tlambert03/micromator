@@ -138,7 +138,10 @@ if __name__ == '__main__':
                                       'INIT': GLOBALVARS.Value('i', False)}) #Bool that contains the Start signal for the GUI & the microfluidics loop
 
     if not args.path:
-        options_json_file = os.path.join(os.path.expanduser('~/Documents/MicroMator/'), 'default_options.json')
+        for sitepackage in site.getsitepackages():
+            if 'site-packages' in sitepackage:
+                break
+        options_json_file = os.path.join(sitepackage, 'MicroMator', 'default_options.json')
     else:
         options_json_file = os.path.join(args.path)
     with open(options_json_file) as jsonfile:
