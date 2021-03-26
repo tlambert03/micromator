@@ -52,7 +52,6 @@ ___
 
 #### Installing with pip:
 ```
-<!-- pip install -i https://test.pypi.org/simple/ MicroMator -->
 pip installation is currently not available, coming soon.
 ```
 
