@@ -43,7 +43,7 @@ ___
 ## How to install MicroMator?
 
 #### Requirements:
-- Windows (only tested with **Windows 10**)
+- The software should be cross-platform (but was only tested with **Windows 10**)
 - Python **3.6** 
   [How to switch python versions using anaconda](docs/python3x_to36.md)
 - Specific Micromanager 2.0 beta version. Link to the [.exe](https://valelab4.ucsf.edu/~MM/nightlyBuilds/2.0.0-beta/Windows/MMSetup_64bit_2.0.0-beta3_20171106.exe)
