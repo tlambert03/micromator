@@ -52,7 +52,7 @@ ___
 
 #### Installing with pip:
 ```
-pip installation is currently not available, coming soon.
+pip install -i https://test.pypi.org/simple/ MicroMator-temp
 ```
 
 #### Installing after cloning the repository:

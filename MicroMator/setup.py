@@ -65,9 +65,9 @@ class PostInstallCommand(install):
         install.run(self)
 
 setuptools.setup(
-    name=DISTNAME,
+    name="MicroMator_temp",#DISTNAME,
     author=AUTHOR,
-    version=versioneer.get_version(),
+    version='2021.4.2.2',#versioneer.get_version(),
     author_email=AUTHOR_EMAIL,
     description="A python software for real time control of a microscope platform",
     long_description=long_description,
