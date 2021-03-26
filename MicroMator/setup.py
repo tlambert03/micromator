@@ -72,7 +72,7 @@ setuptools.setup(
     description="A python software for real time control of a microscope platform",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://gitlab.inria.fr/InBio/Private/MicroMator/MicroMator",
+    url="https://gitlab.inria.fr/InBio/Public/micromator/-/tree/master/MicroMator",
     setup_requires=setup_requires,
     install_requires=install_requires,
     include_package_data=True,
