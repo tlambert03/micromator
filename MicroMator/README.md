@@ -1,6 +1,8 @@
 # **MicroMator**
 
-##### **An open and flexible software for reactive microscopy**
+##### **An open and flexible software for reactive microscopy**  
+
+<img src=docs/micromator-v2-CS5.jpg width="200"> 
 
 #### MicroMator's main aim:
 Software for microscopy automation are essential to support reproducible high-throughput microscopy experiments. Samples can now be routinely imaged using complex spatial and temporal patterns. Yet, in the overwhelming majority of the cases, executions of experiments are still cast in stone at the beginning, with little to no possibility for human or computer-driven interventions. 
