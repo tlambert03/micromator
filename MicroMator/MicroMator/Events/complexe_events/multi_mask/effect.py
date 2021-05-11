@@ -243,9 +243,11 @@ class Load_dmd_mask_sequence():
 
 
 if __name__ == '__main__':
-    import MMCorePy3 as MMCorePy
+    # import MMCorePy3 as MMCorePy
 
-    mmcp = MMCorePy.CMMCore()
+    # mmcp = MMCorePy.CMMCore()
+    import pymmcore
+    mmcp = pymmcore.CMMCore()
     mmcp.unloadAllDevices()
     mmcp.loadSystemConfiguration('D:\\lifeware\\Documents\\InBio_gamma.cfg')
     slm = dmdlib.DMD(mmcp)

@@ -49,7 +49,7 @@ ___
 - Python **3.6** 
   [How to switch python versions using anaconda](docs/python3x_to36.md)
 - A recent Micromanager 2.0 beta version. The nightly from 20210505 will work (link to the [.exe](https://valelab4.ucsf.edu/~MM/nightlyBuilds/2.0.0-gamma/Windows/MMSetup_64bit_2.0.0-gamma1_20210505.exe))
-- Specific compilation of the micromanager python wrapper. Copy the files from inside the ```MMCorePy_compilation_20210506``` folder into your micromanager folder, replacing the existing ones. If micromator cant load your configuration file, you will have to recompile MMCorePy [as explained on this github](https://github.com/zfphil/micro-manager-python3).
+- the pymmcore (python wrapper for Micromanager) library ```python -m pip install --user pymmcore```. If you are using an older version of Micromanager, information on how to get the right pymmcore version can be found [on the pymmcore github](https://github.com/micro-manager/pymmcore/)
 
 
 #### Installing with pip:

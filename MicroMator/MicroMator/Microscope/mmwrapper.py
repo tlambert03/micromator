@@ -21,20 +21,21 @@ import MicroMator.Microscope.image_processor as ip
 import MicroMator.Core.core_functions as core
 import requests
 import json
+import pymmcore
 
 MODULE = 'Scope'
 
-def get_MMCorePy():
-    '''loads either MMCorePy or MMCorePy3 depending on what the func finds in the micromanager location
-    '''
-    for file_ in glob.glob("*.py"):
-        if "MMCorePy" in file_:
-            mmcorepy = importlib.util.spec_from_file_location("MMCorePy", os.path.join(os.getcwd(), file_))
-            mmc = importlib.util.module_from_spec(mmcorepy)
-            mmcorepy.loader.exec_module(mmc)
-            return mmc
+# def get_MMCorePy():
+#     '''loads either MMCorePy or MMCorePy3 depending on what the func finds in the micromanager location
+#     '''
+#     for file_ in glob.glob("*.py"):
+#         if "MMCorePy" in file_:
+#             mmcorepy = importlib.util.spec_from_file_location("MMCorePy", os.path.join(os.getcwd(), file_))
+#             mmc = importlib.util.module_from_spec(mmcorepy)
+#             mmcorepy.loader.exec_module(mmc)
+#             return mmc
 
-MMCorePy = get_MMCorePy()
+# MMCorePy = get_MMCorePy()
 
 
 class Loader():
@@ -51,7 +52,8 @@ class Loader():
         '''
         fm.logger('loading Micromanager config {} ...'.format(configurationPath), module=MODULE)
         os.chdir(MMDriverPath)
-        self.mmc = MMCorePy.CMMCore()
+        # self.mmc = MMCorePy.CMMCore()
+        self.mmc = pymmcore.CMMCore()
         count = 0
         while True:
             if globaldict['END_ACQ'].value:
@@ -93,7 +95,7 @@ class Loader():
             try:
                 fm.logger('getDeviceDescription: {}'.format(self.mmc.getDeviceDescription(device)), module=MODULE)
                 fm.logger('getDeviceLibrary: {}'.format(self.mmc.getDeviceLibrary(device)), module=MODULE)
-            except MMCorePy.CMMError:
+            except pymmcore.CMMError:
                 fm.logger("'{}':\tWon't work".format(device), module=MODULE)
         fm.logger("""
                 -----------------------------------------------------------------------
