@@ -20,7 +20,7 @@ class trigger_fluorescence_below_treshold:
     '''
     def __init__(self, mmc, treshold):
         '''Args:
-            mmc: micromator instance
+            mmc(object): the MMCore object
             threshold: a number (int or float)
         '''
         self.mmc = mmc  #the micromator object that holds all the information, modules etc..
@@ -31,7 +31,7 @@ class trigger_fluorescence_below_treshold:
         '''
         numpy_data_path = os.path.join(self.mmc.folder_manager_obj.analysis_path, 'data_0.csv')     
         data = pd.read_csv(numpy_data_path) #retrieving the numpy analysis results in demo_experiment\Analysis\data_0.csv
-        v = float(data['CFP-DIRECT'])
+        v = float(data['YFP-DIRECT'])
         print("TRIGGER: fluo value with current exposure: ", v, " wanted value: ",self.treshold)
         if v < self.treshold: #comparing last frame fluo value to our treshold to see if we need to raise the exposure
             return True
@@ -48,7 +48,7 @@ class effect_augment_Exposure:
     '''
     def __init__(self, mmc, value):
         '''Args:
-            mmc: micromator instance
+            mmc(object): the MMCore object
             value(float): how much we raise the exposure
         '''
         self.mmc = mmc
@@ -73,8 +73,8 @@ def create_events(mmc, globaldict):
     '''
     #list where all the created events are put
     events_list = []
-    mytrigger = trigger_fluorescence_below_treshold(mmc, 500)
-    myeffect = effect_augment_Exposure(mmc, 100)
+    mytrigger = trigger_fluorescence_below_treshold(mmc, 1600)
+    myeffect = effect_augment_Exposure(mmc, 50)
 
     event = manager.Event(mytrigger, myeffect, globaldict, name='exposure adjustment')
     events_list.append(event)

@@ -13,7 +13,7 @@ class effect_augment_Exposure:
     '''
     def __init__(self, mmc, value):
         '''Args:
-            mmc: micromator instance
+            mmc(object): the MMCore object
             value(float): how much we raise the exposure
         '''
         self.mmc = mmc
@@ -29,7 +29,7 @@ class trigger_fluorescence_below_treshold:
     '''
     def __init__(self, mmc, treshold):
         '''Args:
-            mmc: micromator instance
+            mmc(object): the MMCore object
             threshold: a number (int or float)
         '''
         self.mmc = mmc

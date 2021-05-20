@@ -240,7 +240,7 @@ When the experiment starts, MicroMator creates various folders & subfolders to s
 
 
 #### Event module
-To run events during your experiment you will need to enable the Event module, and to give the path to your event creator, which is a .py file specific to your experiment, we take the example of ```ExampleExperiments\reach_fluorescence_value_event_creator.py```. The event creator file must contain a create_events function that returns a list of event objects as shown in the examples below.
+To run events during your experiment you will need to enable the Event module, and to give the path to your event creator, which is a .py file specific to your experiment, we take the example of ```ExampleExperiments\reach_fluorescence_value_event_creator.py```. The event creator file must contain a create_events function that returns a list of event objects as shown in the examples below [and in this file](docs/tutorial_experiment.md). 
 
 Steps to create an event:
 1. Create a *Trigger* object, that must contain a ```check(*args, globadict)``` function, that should return ``True`` when the event needs to be triggered (i.e. – number of cells > 200, it’s 15:30, etc…) or False., you can also import a generic pre-written trigger from ```MicroMator\MicroMator\Events\trigger.py```.

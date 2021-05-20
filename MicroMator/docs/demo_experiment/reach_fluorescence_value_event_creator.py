@@ -13,7 +13,7 @@ class effect_augment_Exposure:
     '''
     def __init__(self, mmc, value):
         '''Args:
-            mmc: micromator instance
+            mmc(object): the MMCore object
             value(float): how much we raise the exposure
         '''
         self.mmc = mmc
@@ -29,7 +29,7 @@ class trigger_fluorescence_below_treshold:
     '''
     def __init__(self, mmc, treshold):
         '''Args:
-            mmc: micromator instance
+            mmc(object): the MMCore object
             threshold: a number (int or float)
         '''
         self.mmc = mmc
@@ -40,7 +40,7 @@ class trigger_fluorescence_below_treshold:
         '''
         numpy_data_path = os.path.join(self.mmc.folder_manager_obj.analysis_path, 'data_0.csv')
         data = pd.read_csv(numpy_data_path)
-        v = float(data['CFP-DIRECT'])
+        v = float(data['YFP-DIRECT'])
         print("TRIGGER: fluo value with current exposure: ", v, " wanted value: ",self.treshold)
         if v < self.treshold:
             return True
