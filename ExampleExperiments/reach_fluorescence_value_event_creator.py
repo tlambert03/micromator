@@ -50,7 +50,7 @@ class trigger_fluorescence_below_treshold:
 def create_events(mmc, globaldict):
     '''this is the functions that users will use to define their events
     Args:
-        mmc(object): the MMCorePy object
+        mmc(object): the MMCore object
         globaldict(dict): the dictionnary with all the global signals used to communicate betweeen different modules.
           example of one key of this dictionnary: 'INIT': GLOBALVARS.Value('i', False), #Bool that contains the Start signal for the GUI & the Acqu loop
     '''
