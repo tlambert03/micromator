@@ -23,7 +23,7 @@ class trigger_fluorescence_below_treshold:
             mmc(object): the MMCore object
             threshold: a number (int or float)
         '''
-        self.mmc = mmc  #the micromator object that holds all the information, modules etc..
+        self.mmc = mmc 
         self.treshold = treshold    #we will give this threshold as an argument to the trigger when creating the event, in our example we will give 500
 
     def check(self, globaldict):    #Your check() function must take (self, globaldict) as args, globaldict holds information for modules to communicate between each other
