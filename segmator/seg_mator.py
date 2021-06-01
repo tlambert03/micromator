@@ -15,8 +15,12 @@ import pims
 import trackpy as tp
 from skimage import measure
 from skimage.draw import polygon
-from segmator.model import unet_seg
-import segmator.data as data
+try:
+    from segmator.model import unet_seg
+    import segmator.data as data
+except:
+    from model import unet_seg
+    import data
 
 #from model import unet_seg
 #import data
