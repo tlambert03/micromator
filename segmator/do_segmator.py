@@ -31,7 +31,7 @@ def downscale(image_folder, dest_folder, image):
     #open and downscale by 2
     img = Image.open(os.path.join(image_path), 'r')
     width, height = img.size
-    rimg = img.resize((int(width/2), int(height/2)))
+    rimg = img.resize((int(width/2), int(height/2)), resample=Image.NEAREST)
     #save with new name binned_{}
     rimage_name = 'binned_{}'.format(image_name)
     rimage = os.path.join(dest_folder, rimage_name)
