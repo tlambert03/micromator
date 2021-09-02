@@ -217,26 +217,6 @@ class Open_channel_dynamic:
         sleep_(self.channel.exposure/1000-5000, globaldict)
         self.acq_engine.mmc.setShutterOpen(False)
 
-
-class Open_channel_debug:
-    '''FOR DEBUG RUN this effector method opens channel
-    '''
-    def __init__(self, arguments):
-        '''Args:
-            channel(object) : the channel wished to use for pic
-        '''
-        self.channel = arguments
-
-    def act(self, globaldict):
-        '''FOR DEBUG RUN this effector method opens channel
-        Args:
-            globaldict(dict): the dict with all the global signals
-        '''
-        logger('Exposed light from channel {} at exposure {} '.format(self.channel.name, self.channel.exposure), module=MODULE)
-        logger(self.channel, module=MODULE)
-        logger('IDLE', module=MODULE)
-
-
 class Open_channel_allpos:
     '''opens channel in all pos
     '''
@@ -288,31 +268,6 @@ class Open_channel_allpos_dynamic_exposure:
             self.acq_engine.set_position(position)
             self.acq_engine.channel_manager(self.channel, position.index, globaldict['FRAME'].value, save=True, event=True)
             self.acq_engine.mmc.setConfig(self.acq_engine.config, 'IDLE')
-
-
-class Open_channel_allpos_debug:
-    '''FOR DEBUG RUN opens channel in all pos
-    '''
-    def __init__(self, channel, all_positions):
-        '''Args:
-            all_positions(list of Positions): list of all Position
-            channel(object) : the channel wished to use for pic
-        '''
-        self.all_positions = all_positions
-        self.channel = channel
-
-    def act(self, globaldict):
-        '''FOR DEBUG RUN opens channel in all pos
-        Args:
-            globaldict(dict): the dict with all the global signals
-        '''
-        logger('EVENT: Exposed light from channel {} on all pos at exposure {} '.format(self.channel.name, self.channel.exposure), module=MODULE)
-        for position in self.all_positions:
-            logger(position, module=MODULE)
-            logger(self.channel, module=MODULE)
-            sleep_((self.channel.exposure/1000), globaldict)
-            logger('IDLE', module=MODULE)
-
 
 class Arduino_blue_light():
     '''will shine blue light for the given amount of time
@@ -487,61 +442,3 @@ class Send_email:
         with smtplib.SMTP_SSL(smtp_server, port, context=context) as server:
             server.login(sender_email, mdp)
             server.sendmail(sender_email, receiver_email, text)
-
-
-###DEPRECATED###
-
-class Toogle_microfluidic:
-    '''this effector method toggles a microfluidic 'step'
-    '''
-    def __init__(self, arguments, libonixengine):
-        '''Args:
-            steptype(str): 'P','G', 'T' the type of step it is
-            TODO:(below is going to change)
-            stepeffect(dict): the rest of the values used by the step
-                key(int): being the timestamp.
-                item(list of str): being the rest of the values used by the step.
-            libonixengine(object): the Manualrun object from libonix
-        '''
-        self.steptype = arguments['steptype']
-        self.stepeffect = arguments['stepeffect']
-        self.libonixengine = libonixengine
-
-    def act(self, globaldict):
-        '''this effector method will toggle on a microfluidc step
-        Args:
-            globaldict(dict): the dict with all the global signals
-        '''
-        self.libonixengine.step_selector(-1, self.steptype, self.stepeffect)
-
-
-class Microfluidic_step:
-    '''this effector method execute a microfluidic 'step'
-    '''
-    def __init__(self, arguments, libonixengine):
-        '''Args:
-            effect_length(int): the total time in seconds of the step
-            steptype(str): 'P','G', 'T' the type of step it is
-            TODO:(below is going to change)
-            stepeffect(dict): the rest of the values used by the step
-                key(int): being the timestamp.
-                item(list of str): being the rest of the values used by the step.
-            libonixengine(object): the Manualrun object from libonix
-        '''
-        self.effect_length = arguments['effect_length']
-        self.steptype = arguments['steptype']
-        self.stepeffect = arguments['stepeffect']
-        self.step = arguments['step']
-        self.libonixengine = libonixengine
-
-    def act(self, globaldict):
-        '''this effector method execute a microfluidic 'step'
-        Args:
-            globaldict(dict): the dict with all the global signals
-        '''
-        current_time = 0
-        self.libonixengine.step_selector(self.steptype, self.step)
-        while current_time < self.effect_length:
-            sleep_(1, globaldict)
-            current_time += 1
-        self.libonixengine.step_selector(self.steptype, self.libonixengine.current_step[1])
