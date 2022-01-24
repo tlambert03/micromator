@@ -1,8 +1,3 @@
-'''
-Created on Jun 24, 2020
-
-@author: Steven Fletcher - Institut Pasteur - INRIA - InBio
-'''
 import os
 import pandas as pd
 import MicroMator.Events.manager as manager
