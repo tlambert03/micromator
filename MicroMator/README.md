@@ -76,6 +76,8 @@ ___
 
 ## How to use MicroMator?
 
+[This video goes trough all the steps to launch a reactive experiment](docs/Launching_a_Reactive_Experiment_with_Micromator_720p.mp4), you can also find it in better quality at this youtube link: https://www.youtube.com/watch?v=1Y-yMsxwRcs
+
 We assume that MicroManager is installed and properly configured for the microscopy setup of the user.
 
 Then for each experiment, the user should use the GUI of MicroManager to define (i) a main image acquisition loop and (ii) relevant imaging positions. Note that both the acquisition loop and the imaging positions might be modified during the experiment by event effects. However, we found it convenient to define an initial backbone for the experiments in this way. 
