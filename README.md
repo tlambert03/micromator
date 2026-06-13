@@ -1,5 +1,7 @@
 # **MicroMator Project** 
 
+This is a mirror of the MicroMator gitlab repo: https://gitlab.inria.fr/InBio/Public/micromator
+
 #### In this repository you will find:
 - MicroMator, an open and flexible software for reactive microscopy. This main folder notably contains creators for diverse generally-useful events. Information on the software can be found in the README [**here**](../MicroMator/README.md) and a simple tutorial experiment is described [here](../MicroMator/docs/tutorial_experiment.md).
 - AnalysisTools, a set of functions we created to help analysing data generated with MicroMator, as well as jupyter notebooks used for analysing experiments presented in the MicroMator paper.
